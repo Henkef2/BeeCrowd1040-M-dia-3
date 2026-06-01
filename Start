@@ -1,0 +1,67 @@
+import java.io.IOException;
+import java.util.Scanner;
+import java.util.Locale;
+import java.text.DecimalFormat; 
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        // Garante o uso do ponto (.) como separador decimal
+        Locale.setDefault(Locale.US);
+        Scanner input = new Scanner(System.in);
+
+        double a, b, c, d, media, notaE;
+		a = input.nextDouble();
+		b = input.nextDouble();
+		c = input.nextDouble();
+        d = input.nextDouble();
+
+        media = ((a*2) + (b*3) + (c*4) + d) / 10;
+
+       // System.out.print("Media:  + media \n");
+        
+        if(media >= 7.0){
+            customFormat("##.0", media);
+			System.out.print("Aluno aprovado.\n");
+        }else if(media >= 5){
+            customFormat("##.0", media);
+            System.out.print("Aluno em exame.\n");
+            double exame = input.nextDouble();
+
+            format("##.0", exame);
+            notaE = (media+exame) / 2;
+            
+            if(notaE >5){
+                
+            System.out.print("Aluno aprovado.\n");
+            finalFormat("##.0", notaE);
+            
+            } else {
+                
+                System.out.print("Aluno reprovado.\n");
+                finalFormat("##.0", notaE); 
+            } 
+            
+        }else{
+			customFormat("##.0", media);
+            System.out.print("Aluno reprovado.\n");
+        }
+        input.close();
+    }
+
+
+        static public void customFormat(String pattern, double value){
+		DecimalFormat myFormatter = new DecimalFormat(pattern);
+		String output = myFormatter.format(value);
+		System.out.print("Media: " + output + "\n");
+	}
+    	static public void format(String pattern, double value){
+		DecimalFormat myFormatter = new DecimalFormat(pattern);
+		String output = myFormatter.format(value);
+		System.out.print("Nota do exame: " + output + "\n");
+	}
+    	static public void finalFormat(String pattern, double value){
+		DecimalFormat myFormatter = new DecimalFormat(pattern);
+		String output = myFormatter.format(value);
+		System.out.print("Media final: " + output + "\n");
+	}
+}
